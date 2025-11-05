@@ -1,12 +1,15 @@
 package company;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 
 import static java.util.Objects.isNull;
 
-public class Director extends Employee {
+public class Director extends Employee implements InterfaseSearch {
 
     private Employee[] employees;
+
+    private ArrayList<Employee> employees1;
 
     public Director(String firstName, String lastName, Integer experience) {
         super(firstName, lastName, experience);
@@ -21,6 +24,15 @@ public class Director extends Employee {
             employees[employees.length-1] = employee;
         }
     }
+
+    public void addWorker1(Employee employee) {
+        if(employees1.isEmpty()){
+            employees1 = new ArrayList<>();
+        }
+            employees1.add(employee);
+    }
+
+
     @Override
     public Integer getSalary() {
         if(isNull(employees)) {
@@ -43,5 +55,15 @@ public class Director extends Employee {
                 ", lastName='" + lastName + '\'' +
                 ", salary=" + getSalary() +
                 '}';
+    }
+
+    @Override
+    public boolean search(Director director, String name) {
+        return false;
+    }
+
+    @Override
+    public void search() {
+
     }
 }

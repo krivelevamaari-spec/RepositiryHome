@@ -5,6 +5,7 @@ public abstract class LibraryItem {
     protected Book book;
     protected BookStatus status;
     protected String libraryCode;
+    protected double koef;
     public static final double BASE_RENTAL_COST = 50.0;
 
     public LibraryItem(Book book, String libraryCode) {
